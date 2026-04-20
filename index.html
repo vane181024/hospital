@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Vive Sano, Vive Feliz</title>
+
+<style>
+
+:root{
+    --primary:#2a7de1;
+    --secondary:#6f42c1;
+    --bg:#eef4ff;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:var(--bg);
+}
+
+/* HEADER */
+header{
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+}
+
+nav a{
+    margin:0 12px;
+    cursor:pointer;
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* SECCIONES */
+section{
+    display:none;
+    padding:40px 0;
+}
+
+.active{ display:block; }
+
+.hero{
+    height:650px;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    background:url('https://st4.depositphotos.com/1005233/22465/i/450/depositphotos_224652658-stock-photo-view-doctor-holding-devices-medical.jpg') center/cover;
+    background-size:cover;
+    transition: transform 0.6s ease;
+    margin-bottom:40px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* zoom suave */
+.hero:hover{
+    transform: scale(1.04);
+}
+
+.hero:hover{
+    transform: scale(1.05);
+}
+
+.hero h1{
+    background:rgba(0,0,0,0.5);
+    padding:25px;
+    border-radius:12px;
+    .hero-overlay{
+    position:absolute;
+    background:rgba(0,0,0,0.55);
+    padding:40px 50px;
+    border-radius:15px;
+    text-align:center;
+    max-width:750px;
+}
+
+.hero-overlay h1{
+    margin:0;
+    font-size:42px;
+}
+
+.hero-overlay p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* botón del hero */
+.hero-overlay button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#2a7de1;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-overlay button:hover{
+    transform:scale(1.05);
+}
+
+/* estadísticas del inicio */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.stat{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.stat:hover{
+    transform:translateY(-5px);
+}
+
+.stat h2{
+    color:#2a7de1;
+    margin:0;
+    font-size:32px;
+}
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* FORM */
+form{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight:bold;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+/* MODAL */
+.modal{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.modal.show{ display:flex; }
+
+.doctor-icon{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Hospital Vive Sano, Vive Feliz 🏥</h2>
+<nav>
+<a onclick="show('inicio')">Inicio</a>
+<a onclick="show('servicios')">Servicios</a>
+<a onclick="show('doctores')">Doctores</a>
+<a onclick="show('expediente')">Expediente</a>
+<a onclick="show('citas')">Citas</a>
+</nav>
+</header>
+
+<div class="container">
+
+<!-- INICIO -->
+<section id="inicio" class="active">
+
+<div class="hero">
+
+    <div class="hero-overlay">
+        <h1>Hospital Vive Sano, Vive Feliz</h1>
+            </div>
+
+</div>
+
+<p style="text-align:center; margin-top:-10px;">
+Atención médica moderna, humana y de alta calidad
+</p>
+
+<div class="grid">
+<div class="card"><h3>🏥 +15 años</h3><p>Experiencia médica</p></div>
+<div class="card"><h3>👨‍⚕️ +30 doctores</h3><p>Especialistas</p></div>
+<div class="card"><h3>💊 +20 especialidades</h3></div>
+<div class="card"><h3>⭐ 24/7</h3></div>
+</div>
+
+</section>
+
+<!-- SERVICIOS COMPLETOS -->
+<section id="servicios">
+<h1>Servicios Médicos</h1>
+<p>Atención integral con especialistas certificados y tecnología avanzada.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>💓 Cardiología</h3>
+<p>Diagnóstico del corazón y sistema cardiovascular.</p>
+<ul>
+<li>Electrocardiograma</li>
+<li>Control de presión</li>
+<li>Chequeo preventivo</li>
+</ul>
+<p><b>Horario:</b> 9am - 3pm</p>
+</div>
+
+<div class="card">
+<h3>👶 Pediatría</h3>
+<p>Atención para niños y adolescentes.</p>
+<ul>
+<li>Vacunas</li>
+<li>Control de crecimiento</li>
+<li>Consulta infantil</li>
+</ul>
+<p><b>Horario:</b> 10am - 4pm</p>
+</div>
+
+<div class="card">
+<h3>🧠 Neurología</h3>
+<p>Sistema nervioso y cerebro.</p>
+<ul>
+<li>Migrañas</li>
+<li>Epilepsia</li>
+<li>Estudios neurológicos</li>
+</ul>
+<p><b>Horario:</b> 8am - 2pm</p>
+</div>
+
+<div class="card">
+<h3>🦴 Traumatología</h3>
+<p>Huesos, músculos y articulaciones.</p>
+<ul>
+<li>Fracturas</li>
+<li>Lesiones</li>
+<li>Rehabilitación</li>
+</ul>
+<p><b>Horario:</b> 7am - 1pm</p>
+</div>
+
+<div class="card">
+<h3>👁 Oftalmología</h3>
+<p>Salud visual.</p>
+<ul>
+<li>Examen de vista</li>
+<li>Lentes</li>
+<li>Cirugía ocular</li>
+</ul>
+<p><b>Horario:</b> 12pm - 6pm</p>
+</div>
+
+<div class="card">
+<h3>🧑‍⚕️ Dermatología</h3>
+<p>Piel, cabello y uñas.</p>
+<ul>
+<li>Acné</li>
+<li>Infecciones</li>
+<li>Tratamientos</li>
+</ul>
+<p><b>Horario:</b> 11am - 5pm</p>
+</div>
+
+<div class="card">
+<h3>🦷 Odontología</h3>
+<p>Salud dental.</p>
+<ul>
+<li>Limpieza</li>
+<li>Extracciones</li>
+<li>Ortodoncia</li>
+</ul>
+<p><b>Horario:</b> 9am - 2pm</p>
+</div>
+
+<div class="card">
+<h3>🧬 Endocrinología</h3>
+<p>Hormonas y metabolismo.</p>
+<ul>
+<li>Diabetes</li>
+<li>Tiroides</li>
+<li>Hormonas</li>
+</ul>
+<p><b>Horario:</b> 10am - 3pm</p>
+</div>
+
+<div class="card">
+<h3>🩺 Medicina General</h3>
+<p>Consulta general.</p>
+<ul>
+<li>Chequeos</li>
+<li>Recetas</li>
+<li>Diagnóstico básico</li>
+</ul>
+<p><b>Horario:</b> 24 hrs</p>
+</div>
+
+</div>
+</section>
+
+<!-- DOCTORES -->
+<section id="doctores">
+<h1>Equipo Médico</h1>
+
+<div class="grid">
+
+<div class="card">
+<div class="doctor-icon">👨‍⚕️</div>
+<h3>Dr. Daniel Gutierrez</h3>
+<p><b>Especialidad:</b> Cardiología</p>
+<p><b>Universidad:</b> UNAM</p>
+<p><b>Experiencia:</b> 10 años</p>
+<p><b>Horario:</b> 9:00 AM - 3:00 PM</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐⭐</p>
+<button onclick="openModal('Dr. Juan Pérez - Cardiología\nUniversidad: UNAM\nCédula: 12345678\nExperiencia: 10 años\nAtiende: Infartos, hipertensión y chequeos cardíacos')">
+Ver más
+</button>
+</div>
+
+<div class="card">
+<div class="doctor-icon">👩‍⚕️</div>
+<h3>Dra. Laura Salazar</h3>
+<p><b>Especialidad:</b> Pediatría</p>
+<p><b>Universidad:</b> IPN</p>
+<p><b>Experiencia:</b> 8 años</p>
+<p><b>Horario:</b> 10:00 AM - 4:00 PM</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐⭐</p>
+<button onclick="openModal('Dra. Ana López - Pediatría\nUniversidad: IPN\nCédula: 22334455\nExperiencia: 8 años\nAtiende: Vacunas, crecimiento infantil y enfermedades comunes')">
+Ver más
+</button>
+</div>
+
+<div class="card">
+<div class="doctor-icon">🧠</div>
+<h3>Dr. Fernando Ramírez</h3>
+<p><b>Especialidad:</b> Neurología</p>
+<p><b>Universidad:</b> UNAM</p>
+<p><b>Experiencia:</b> 12 años</p>
+<p><b>Horario:</b> 8:00 AM - 2:00 PM</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐</p>
+<button onclick="openModal('Dr. Carlos Ramírez - Neurología\nUniversidad: UNAM\nCédula: 33445566\nExperiencia: 12 años\nAtiende: Migrañas, epilepsia y trastornos neurológicos')">
+Ver más
+</button>
+</div>
+
+<div class="card">
+<div class="doctor-icon">🦴</div>
+<h3>Dr. Marco Mendoza</h3>
+<p><b>Especialidad:</b> Traumatología</p>
+<p><b>Universidad:</b> UAM</p>
+<p><b>Experiencia:</b> 9 años</p>
+<p><b>Horario:</b> 7:00 AM - 1:00 PM</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐⭐</p>
+<button onclick="openModal('Dr. Luis Mendoza - Traumatología\nUniversidad: UAM\nCédula: 44556677\nExperiencia: 9 años\nAtiende: Fracturas, lesiones deportivas y rehabilitación')">
+Ver más
+</button>
+</div>
+
+<div class="card">
+<div class="doctor-icon">👁</div>
+<h3>Dra. Diana Cruz</h3>
+<p><b>Especialidad:</b> Oftalmología</p>
+<p><b>Universidad:</b> UNAM</p>
+<p><b>Experiencia:</b> 6 años</p>
+<p><b>Horario:</b> 12:00 PM - 6:00 PM</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐</p>
+<button onclick="openModal('Dra. Mariana Cruz - Oftalmología\nUniversidad: UNAM\nCédula: 55667788\nExperiencia: 6 años\nAtiende: Problemas de visión, lentes y cirugías oculares')">
+Ver más
+</button>
+</div>
+
+<div class="card">
+<div class="doctor-icon">🧑‍⚕️</div>
+<h3>Dra. Vanessa Martinez</h3>
+<p><b>Especialidad:</b> Dermatología</p>
+<p><b>Universidad:</b> IPN</p>
+<p><b>Experiencia:</b> 7 años</p>
+<p><b>Horario:</b> 11:00 AM - 5:00 PM</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐⭐</p>
+<button onclick="openModal('Dra. Sofía Torres - Dermatología\nUniversidad: IPN\nCédula: 66778899\nExperiencia: 7 años\nAtiende: Acné, manchas y enfermedades de la piel')">
+Ver más
+</button>
+</div>
+
+<div class="card">
+<div class="doctor-icon">🦷</div>
+<h3>Dr. Cristian Ochoa</h3>
+<p><b>Especialidad:</b> Odontología</p>
+<p><b>Universidad:</b> UAM</p>
+<p><b>Experiencia:</b> 11 años</p>
+<p><b>Horario:</b> 9:00 AM - 2:00 PM</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐⭐</p>
+<button onclick="openModal('Dr. Ricardo Gómez - Odontología\nUniversidad: UAM\nCédula: 77889900\nExperiencia: 11 años\nAtiende: Limpiezas, extracciones y ortodoncia')">
+Ver más
+</button>
+</div>
+
+<div class="card">
+<div class="doctor-icon">🧬</div>
+<h3>Dra. Fernanda Marquez</h3>
+<p><b>Especialidad:</b> Endocrinología</p>
+<p><b>Universidad:</b> UNAM</p>
+<p><b>Experiencia:</b> 9 años</p>
+<p><b>Horario:</b> 10:00 AM - 3:00 PM</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐</p>
+<button onclick="openModal('Dra. Fernanda Ruiz - Endocrinología\nUniversidad: UNAM\nCédula: 88990011\nExperiencia: 9 años\nAtiende: Diabetes, tiroides y hormonas')">
+Ver más
+</button>
+</div>
+
+<div class="card">
+<div class="doctor-icon">🩺</div>
+<h3>Dr. Noe Herrera</h3>
+<p><b>Especialidad:</b> Medicina General</p>
+<p><b>Universidad:</b> IPN</p>
+<p><b>Experiencia:</b> 13 años</p>
+<p><b>Horario:</b> 24 horas</p>
+<p><b>Valoración:</b> ⭐⭐⭐⭐⭐</p>
+<button onclick="openModal('Dr. Miguel Herrera - Medicina General\nUniversidad: IPN\nCédula: 99001122\nExperiencia: 13 años\nAtiende: Diagnóstico general y urgencias')">
+Ver más
+</button>
+</div>
+
+</div>
+</section>
+
+<!-- EXPEDIENTE -->
+<section id="expediente">
+<h1>Expediente Clínico</h1>
+
+<form onsubmit="guardarExpediente(event)">
+<input type="text" placeholder="Nombre completo">
+<input type="number" placeholder="Edad">
+<textarea placeholder="Historial médico"></textarea>
+<textarea placeholder="Diagnóstico"></textarea>
+<button>Guardar</button>
+</form>
+
+</section>
+
+<!-- CITAS -->
+<section id="citas">
+<h1>Agendar Cita</h1>
+
+<form onsubmit="agendarCita(event)">
+<input type="text" placeholder="Nombre">
+<select>
+<option>Cardiología</option>
+<option>Pediatría</option>
+<option>Neurología</option>
+</select>
+<input type="date">
+<button>Agendar</button>
+</form>
+
+</section>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<h3 id="modalText"></h3>
+<button onclick="closeModal()">Cerrar</button>
+</div>
+</div>
+
+<script>
+
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function openModal(text){
+document.getElementById("modalText").innerText=text;
+document.getElementById("modal").classList.add("show");
+}
+
+function closeModal(){
+document.getElementById("modal").classList.remove("show");
+}
+
+function guardarExpediente(e){
+e.preventDefault();
+openModal("Expediente guardado");
+}
+
+function agendarCita(e){
+e.preventDefault();
+openModal("Cita agendada");
+}
+
+</script>
+
+</body>
+</html>
